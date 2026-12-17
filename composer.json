@@ -1,0 +1,25 @@
+{
+    "name": "rodrigocharend/glpi-statusboard",
+    "description": "Outage and maintenance status board linked to ITIL categories for GLPI 12",
+    "type": "glpi-plugin",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/rodrigocharend/statusboard",
+    "authors": [
+        {
+            "name": "Rodrigo Charão Arend",
+            "homepage": "https://github.com/rodrigocharend"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Statusboard\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

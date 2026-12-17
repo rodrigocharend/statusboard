@@ -1,0 +1,62 @@
+name: Release GLPI Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y gettext libxml2-utils zip
+
+      - name: Lint PHP & validate plugin.xml
+        run: |
+          find . -path ./vendor -prune -o -name "*.php" -print0 | xargs -0 -n1 php -l
+          xmllint --noout plugin.xml
+
+      - name: Compile PO translations to MO
+        run: |
+          for f in locales/*.po; do
+            msgfmt --check "$f" -o "${f%.po}.mo"
+          done
+
+      - name: Build release archives
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          STAGE="/tmp/statusboard"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='*.zip' \
+            --exclude='*.tar.gz' \
+            ./ "$STAGE/"
+
+          cd /tmp
+          tar -czf "${GITHUB_WORKSPACE}/statusboard-${VERSION}.tar.gz" statusboard
+          zip -rq "${GITHUB_WORKSPACE}/statusboard-${VERSION}.zip" statusboard
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            statusboard-*.tar.gz
+            statusboard-*.zip

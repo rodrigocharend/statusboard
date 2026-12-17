@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: PHP syntax lint
+        run: find . -path ./vendor -prune -o -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish
+
+      - name: Validate plugin.xml
+        run: |
+          sudo apt-get update && sudo apt-get install -y libxml2-utils gettext
+          xmllint --noout plugin.xml
+
+      - name: Validate gettext PO files
+        run: |
+          for f in locales/*.po; do
+            echo "Checking $f"
+            msgfmt --check -o /dev/null "$f"
+          done

@@ -1,0 +1,72 @@
+<div class="row mb-3 {{ is_helpdesk ? 'container-xl mx-auto px-0' : '' }}" data-statusboard-central-widget="1">
+    <div class="{{ is_helpdesk ? 'col-12' : 'col-12 col-xl-6' }}">
+        <div class="statusboard-central-widget card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="ti ti-broadcast fs-3" style="color: var(--glpi-mainmenu-bg, #2f3f64);"></i>
+                    <h3 class="card-title mb-0">{{ board_title }}</h3>
+                    <span class="badge bg-red text-white">{{ notices|length }}</span>
+                </div>
+                <a href="{{ board_url }}" class="btn btn-sm statusboard-btn-navy">
+                    {{ __('View full board', 'statusboard') }}
+                    <i class="ti ti-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for notice in notices %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                            <div class="d-flex align-items-start gap-2">
+                                <span class="badge bg-{{ notice.severity_color }} text-white mt-1">
+                                    <i class="{{ notice.type_icon }} me-1"></i>
+                                    {{ notice.notice_type_label }}
+                                </span>
+                                <div>
+                                    <div class="fw-semibold">
+                                        <a href="{{ notice.board_url }}" class="text-reset">{{ notice.name }}</a>
+                                        {% if notice.status == 'scheduled' %}
+                                            <span class="badge bg-azure-lt ms-1">{{ __('Scheduled', 'statusboard') }}</span>
+                                        {% endif %}
+                                    </div>
+                                    {% if notice.categories is not empty %}
+                                        <div class="text-muted small mt-1">
+                                            <i class="ti ti-category me-1"></i>
+                                            {% for cat in notice.categories %}
+                                                <span class="badge bg-secondary-lt me-1">{{ cat.name }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    {% if notice.latest_update %}
+                                        <div class="text-muted small mt-1">
+                                            <strong>{{ notice.latest_update.status_label }}:</strong>
+                                            {{ notice.latest_update.content_text|slice(0, 140) }}{% if notice.latest_update.content_text|length > 140 %}…{% endif %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="d-flex flex-column align-items-end gap-1">
+                                {% if notice.date_end_fmt %}
+                                    <span class="text-muted small">
+                                        <i class="ti ti-clock me-1"></i>
+                                        {{ __('ETA:', 'statusboard') }} {{ notice.date_end_fmt }}
+                                    </span>
+                                {% endif %}
+                                {% if notice.allow_subscriptions and notice.status != 'resolved' %}
+                                    <button type="button"
+                                            class="btn btn-sm {{ notice.is_subscribed ? 'btn-success text-white' : 'statusboard-btn-navy' }} js-statusboard-subscribe"
+                                            data-notice-id="{{ notice.id }}"
+                                            data-subscribed="{{ notice.is_subscribed ? '1' : '0' }}">
+                                        <i class="ti {{ notice.is_subscribed ? 'ti-bell-check' : 'ti-bell-ringing' }} me-1"></i>
+                                        <span class="js-sub-label">
+                                            {{ notice.is_subscribed ? __('Subscribed', 'statusboard') : __('Notify me when resolved', 'statusboard') }}
+                                        </span>
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

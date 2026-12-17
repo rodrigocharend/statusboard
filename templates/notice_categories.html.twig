@@ -1,0 +1,106 @@
+{% import "components/form/fields_macros.html.twig" as fields %}
+
+<div class="container-fluid px-2 py-3">
+    {% if can_edit %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-category-plus me-2"></i>
+                    {{ __('Link affected category', 'statusboard') }}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ form_action }}" class="row g-3 align-items-end">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="plugin_statusboard_notices_id" value="{{ notice.getID() }}">
+
+                    <div class="col-md-6">
+                        {{ fields.dropdownField(
+                            'ITILCategory',
+                            'itilcategories_id',
+                            0,
+                            __('ITIL Category', 'statusboard'),
+                            {
+                                entity: notice.fields.entities_id|default(0),
+                                entity_sons: true,
+                                used: used_ids,
+                                full_width: true
+                            }
+                        ) }}
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="include_subcategories" value="1" checked>
+                            <span class="form-check-label">
+                                {{ __('Propagate alert to child subcategories', 'statusboard') }}
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit" name="add" value="1" class="btn btn-primary w-100">
+                            <i class="ti ti-plus me-1"></i>
+                            {{ __('Add', 'statusboard') }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ __('Categories linked to this notice', 'statusboard') }}</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ __('Category', 'statusboard') }}</th>
+                        <th>{{ __('Child subcategories', 'statusboard') }}</th>
+                        {% if can_edit %}
+                            <th class="w-1 text-end">{{ __('Actions', 'statusboard') }}</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if categories is empty %}
+                        <tr>
+                            <td colspan="{{ can_edit ? 3 : 2 }}" class="text-center text-muted py-4">
+                                {{ __('No categories linked yet. Link at least one category to trigger alerts on ticket creation.', 'statusboard') }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        {% for cat in categories %}
+                            <tr>
+                                <td class="fw-medium">{{ cat.completename }}</td>
+                                <td>
+                                    {% if cat.include_subcategories %}
+                                        <span class="badge bg-green-lt">{{ __('Yes (inherits to children)', 'statusboard') }}</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-lt">{{ __('This category only', 'statusboard') }}</span>
+                                    {% endif %}
+                                </td>
+                                {% if can_edit %}
+                                    <td class="text-end text-nowrap">
+                                        <form method="post" action="{{ form_action }}" class="d-inline">
+                                            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                            <input type="hidden" name="id" value="{{ cat.link_id }}">
+                                            <button type="submit" name="toggle_subcategories" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Toggle subcategory inheritance', 'statusboard') }}">
+                                                <i class="ti ti-git-branch"></i>
+                                            </button>
+                                            <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Remove link', 'statusboard') }}">
+                                                <i class="ti ti-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

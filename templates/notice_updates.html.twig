@@ -1,0 +1,86 @@
+<div class="container-fluid px-2 py-3">
+    {% if can_edit %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-message-plus me-2"></i>
+                    {{ __('Post timeline update', 'statusboard') }}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ form_action }}">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="plugin_statusboard_notices_id" value="{{ notice.getID() }}">
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">{{ __('Update stage / status', 'statusboard') }}</label>
+                            <select name="update_status" class="form-select">
+                                {% for key, label in status_labels %}
+                                    <option value="{{ key }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-hint">
+                                {{ __('Selecting "Resolved" will automatically resolve this notice and notify subscribers.', 'statusboard') }}
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">{{ __('Update message', 'statusboard') }}</label>
+                            <textarea name="content" class="form-control" rows="3" required placeholder="{{ __('E.g., Infrastructure team identified the root cause and is applying a fix...', 'statusboard') }}"></textarea>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between align-items-center">
+                            <label class="form-check mb-0">
+                                <input class="form-check-input" type="checkbox" name="is_public" value="1" checked>
+                                <span class="form-check-label">{{ __('Visible on Public Board', 'statusboard') }}</span>
+                            </label>
+                            <button type="submit" name="add" value="1" class="btn btn-primary">
+                                <i class="ti ti-send me-1"></i>
+                                {{ __('Post update', 'statusboard') }}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ __('Update history', 'statusboard') }}</h3>
+        </div>
+        <div class="card-body">
+            {% if updates is empty %}
+                <p class="text-muted mb-0">{{ __('No updates posted yet.', 'statusboard') }}</p>
+            {% else %}
+                <ul class="statusboard-timeline list-unstyled mb-0">
+                    {% for upd in updates %}
+                        <li class="statusboard-timeline-item">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <span class="badge bg-blue-lt me-2">{{ upd.status_label }}</span>
+                                    {% if not upd.is_public %}
+                                        <span class="badge bg-secondary-lt me-2">{{ __('Internal', 'statusboard') }}</span>
+                                    {% endif %}
+                                    <span class="text-muted small">
+                                        {{ upd.date_fmt }}
+                                        {% if upd.author %} · {{ upd.author }}{% endif %}
+                                    </span>
+                                </div>
+                                {% if can_edit %}
+                                    <form method="post" action="{{ form_action }}" class="d-inline">
+                                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                        <input type="hidden" name="id" value="{{ upd.id }}">
+                                        <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'statusboard') }}">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                            <div class="mt-2">{{ upd.content_html|raw }}</div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+</div>

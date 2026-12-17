@@ -1,0 +1,29 @@
+# English (US) translations for Statusboard GLPI 12 plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: statusboard 1.0.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Affected Category"
+msgid_plural "Affected Categories"
+msgstr[0] "Affected Category"
+msgstr[1] "Affected Categories"
+
+msgid "Notice Update"
+msgid_plural "Updates Timeline"
+msgstr[0] "Notice Update"
+msgstr[1] "Updates Timeline"
+
+msgid "Outage Notice"
+msgid_plural "Outage Notices"
+msgstr[0] "Outage Notice"
+msgstr[1] "Outage Notices"
+
+msgid "Subscriber"
+msgid_plural "Subscribers"
+msgstr[0] "Subscriber"
+msgstr[1] "Subscribers"

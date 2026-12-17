@@ -1,0 +1,890 @@
+# Portuguese (Brazil) translations for Statusboard GLPI 12 plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: statusboard 1.0.0\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Affected Category"
+msgid_plural "Affected Categories"
+msgstr[0] "Categoria Afetada"
+msgstr[1] "Categorias Afetadas"
+
+msgid "Notice Update"
+msgid_plural "Updates Timeline"
+msgstr[0] "Atualização do Aviso"
+msgstr[1] "Timeline de Atualizações"
+
+msgid "Outage Notice"
+msgid_plural "Outage Notices"
+msgstr[0] "Aviso de Indisponibilidade"
+msgstr[1] "Avisos de Indisponibilidade"
+
+msgid "Subscriber"
+msgid_plural "Subscribers"
+msgstr[0] "Inscrito"
+msgstr[1] "Inscritos"
+
+msgid "[Resolved] %s"
+msgstr "[Normalizado] %s"
+
+msgid "Acknowledge and continue"
+msgstr "Confirmar ciência e continuar"
+
+msgid "Acknowledged:"
+msgstr "Ciência confirmada:"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "active"
+msgstr "ativos"
+
+msgid "Active"
+msgstr "Ativo"
+
+msgid "Active Incidents & Notices"
+msgstr "Incidentes e Avisos Ativos"
+
+msgid "Active Incidents & Outages"
+msgstr "Incidentes e Indisponibilidades Ativas"
+
+msgid "Active notice for the selected category"
+msgstr "Aviso ativo para a categoria selecionada"
+
+msgid "Active notice:"
+msgstr "Aviso ativo:"
+
+msgid "Active notices affecting this category (direct or inherited)"
+msgstr "Avisos ativos que afetam esta categoria (diretos ou herdados)"
+
+msgid "Active notices for this category"
+msgstr "Avisos ativos para esta categoria"
+
+msgid "active notices:"
+msgstr "avisos ativos:"
+
+msgid "Active service outage in progress"
+msgstr "Indisponibilidade ativa em andamento"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Add subscriber manually"
+msgstr "Adicionar inscrito manualmente"
+
+msgid "Affected Categories"
+msgstr "Categorias Afetadas"
+
+msgid "Affected Categories (alert trigger on ticket creation)"
+msgstr "Categorias afetadas (gatilho do alerta na abertura do chamado)"
+
+msgid "Affected categories:"
+msgstr "Categorias afetadas:"
+
+msgid "Affected ITIL Categories"
+msgstr "Categorias ITIL afetadas"
+
+msgid "Alert Views"
+msgstr "Exibições do Alerta"
+
+msgid "Alert views on creation"
+msgstr "Exibições na abertura"
+
+msgid "All"
+msgstr "Todos"
+
+msgid "All categories"
+msgstr "Todas as categorias"
+
+msgid "All services are operating normally"
+msgstr "Todos os serviços operando normalmente"
+
+msgid "All severities"
+msgstr "Todas as severidades"
+
+msgid "All types"
+msgstr "Todos os tipos"
+
+msgid "Allow \"Notify me when resolved\" subscriptions"
+msgstr "Permitir inscrição \"Me avise quando normalizar\""
+
+msgid "Analyzed period:"
+msgstr "Período analisado:"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Automatically activates scheduled maintenances, auto-resolves expired notices, and notifies subscribers."
+msgstr "Ativa manutenções agendadas, encerra avisos vencidos e dispara notificações aos inscritos."
+
+msgid "Automatically activates scheduled notices at start time and resolves active notices configured for auto-resolution at end time."
+msgstr "Ativa automaticamente manutenções/avisos agendados na hora de início e encerra avisos configurados para auto-resolução ao atingir a data de término."
+
+msgid "Automatically link new tickets to parent Ticket"
+msgstr "Vincular automaticamente novos chamados ao Ticket pai"
+
+msgid "Auto-refresh every"
+msgstr "Auto-atualização a cada"
+
+msgid "Auto-resolve when end date is reached (via Cron)"
+msgstr "Resolver automaticamente ao atingir a data de término (via Cron)"
+
+msgid "Average MTTR"
+msgstr "MTTR Médio"
+
+msgid "avoided"
+msgstr "evitados"
+
+msgid "Awaiting resolution"
+msgstr "Aguardando resolução"
+
+msgid "Behavior"
+msgstr "Comportamento"
+
+msgid "Block ticket creation for this category"
+msgstr "Bloquear abertura de chamado na categoria"
+
+msgid "Bypass ticket creation block"
+msgstr "Ignorar bloqueio de abertura de chamado"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "categories"
+msgstr "categorias"
+
+msgid "Categories / Subscribers"
+msgstr "Categorias / Inscritos"
+
+msgid "Categories linked to this notice"
+msgstr "Categorias vinculadas a este aviso"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Cause Identified"
+msgstr "Causa Identificada"
+
+msgid "Child subcategories"
+msgstr "Subcategorias filhas"
+
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Confirmation required:"
+msgstr "Confirmação pendente:"
+
+msgid "Could not complete subscription."
+msgstr "Não foi possível concluir a inscrição."
+
+msgid "Could not remove subscription."
+msgstr "Não foi possível remover a inscrição."
+
+msgid "Could not subscribe to this notice."
+msgstr "Não foi possível realizar a inscrição neste aviso."
+
+msgid "Create"
+msgstr "Criar"
+
+msgid "Creation blocked:"
+msgstr "Abertura bloqueada:"
+
+msgid "Critical"
+msgstr "Crítica"
+
+msgid "Deflection"
+msgstr "Deflexão"
+
+msgid "Deflection (%)"
+msgstr "Deflexão (%)"
+
+msgid "degrad."
+msgstr "degrad."
+
+msgid "Degradation / Slowness"
+msgstr "Degradação / Lentidão"
+
+msgid "Degradations"
+msgstr "Degradações"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "Description"
+msgstr "Descrição"
+
+msgid "Detailed description / user guidance"
+msgstr "Descrição detalhada / orientações ao usuário"
+
+msgid "Detailed Notices in Period"
+msgstr "Detalhamento de Alertas no Período"
+
+msgid "Distribution by Notice Type"
+msgstr "Distribuição por Tipo de Aviso"
+
+msgid "Distribution by Severity"
+msgstr "Distribuição por Severidade"
+
+msgid "Downtime"
+msgstr "Tempo Indisponível"
+
+msgid "Downtime & Impact by ITIL Category"
+msgstr "Indisponibilidade e Impacto por Categoria ITIL"
+
+msgid "Draft"
+msgstr "Rascunho"
+
+msgid "Duration"
+msgstr "Duração"
+
+msgid "E.g., Infrastructure team identified the root cause and is applying a fix..."
+msgstr "Ex.: Equipe de infraestrutura identificou a causa raiz e está aplicando correção..."
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit settings"
+msgstr "Alterar configurações"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Enable category alerts on GLPI 12 native Forms"
+msgstr "Habilitar alertas nos Formulários nativos do GLPI 12 com campo de Categoria"
+
+msgid "Enable Home dashboard widget (Central / Self-Service)"
+msgstr "Habilitar Card/Widget na página inicial (Central / Self-Service)"
+
+msgid "Enable Public Board (unauthenticated access)"
+msgstr "Habilitar Painel Público (acesso sem login)"
+
+msgid "End:"
+msgstr "Fim:"
+
+msgid "Error connecting to server."
+msgstr "Erro ao conectar com o servidor."
+
+msgid "Est. Deflection"
+msgstr "Deflexão Estimada"
+
+msgid "Estimated Avoided"
+msgstr "Chamados Evitados (Est.)"
+
+msgid "Estimated deflection rate"
+msgstr "Taxa estimada de deflexão"
+
+msgid "Estimated recovery (ETA)"
+msgstr "Previsão de retorno (ETA)"
+
+msgid "Estimated recovery / end (ETA)"
+msgstr "Previsão de retorno / término (ETA)"
+
+msgid "Estimated Uptime"
+msgstr "Disponibilidade (Uptime)"
+
+msgid "Estimated Uptime (%)"
+msgstr "Disponibilidade Estimada (%)"
+
+msgid "ETA"
+msgstr "Previsão (ETA)"
+
+msgid "ETA:"
+msgstr "Previsão:"
+
+msgid "Export Categories CSV"
+msgstr "CSV Categorias"
+
+msgid "Export Notices CSV"
+msgstr "CSV Avisos"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "For scheduled maintenances, displays an advance warning on the category X minutes before start time."
+msgstr "Para manutenções agendadas, exibe pré-aviso na categoria X minutos antes da hora de início."
+
+msgid "From"
+msgstr "De"
+
+msgid "GLPI User"
+msgstr "Usuário GLPI"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "I acknowledge the active notice above and still need to open this ticket."
+msgstr "Estou ciente do aviso ativo acima e ainda assim preciso abrir este chamado."
+
+msgid "ID"
+msgstr "ID"
+
+msgid "If set, the Public Board URL requires ?token=<value>."
+msgstr "Se preenchido, o Painel Público exigirá ?token=<valor> na URL."
+
+msgid "Information"
+msgstr "Informativo"
+
+msgid "Informative only (shows alert)"
+msgstr "Apenas informativo (exibe alerta)"
+
+msgid "Internal"
+msgstr "Interna"
+
+msgid "Invalid session or insufficient permissions."
+msgstr "Sessão inválida ou sem permissão."
+
+msgid "Investigating"
+msgstr "Investigando"
+
+msgid "ITIL Category"
+msgstr "Categoria ITIL"
+
+msgid "Last 30 days"
+msgstr "Últimos 30 dias"
+
+msgid "Last 7 days"
+msgstr "Últimos 7 dias"
+
+msgid "Last 90 days"
+msgstr "Últimos 90 dias"
+
+msgid "Last board refresh:"
+msgstr "Última atualização do painel:"
+
+msgid "Latest update"
+msgstr "Última atualização"
+
+msgid "Latest update:"
+msgstr "Última atualização:"
+
+msgid "Latest update: "
+msgstr "Última atualização: "
+
+msgid "Leave empty for open access"
+msgstr "Deixe vazio para acesso aberto"
+
+msgid "Link affected category"
+msgstr "Vincular categoria afetada"
+
+msgid "Link to Incident / Problem / Change (optional)"
+msgstr "Vínculo com Incidente / Problema / Mudança (opcional)"
+
+msgid "Location:"
+msgstr "Local:"
+
+msgid "Low"
+msgstr "Baixa"
+
+msgid "maint."
+msgstr "manut."
+
+msgid "Maintenance Time"
+msgstr "Tempo de Manutenção"
+
+msgid "Maintenances"
+msgstr "Manutenções"
+
+msgid "Maintenances:"
+msgstr "Manutenções:"
+
+msgid "Manage"
+msgstr "Gerenciar"
+
+msgid "Manage Notices"
+msgstr "Gerenciar Avisos"
+
+msgid "Mean time to resolve"
+msgstr "Média p/ normalizar"
+
+msgid "Medium"
+msgstr "Média"
+
+msgid "Monitoring"
+msgstr "Em Monitoramento"
+
+msgid "Move to trash"
+msgstr "Mover para lixeira"
+
+msgid "MTTR"
+msgstr "MTTR"
+
+msgid "MTTR (Avg. Recovery)"
+msgstr "MTTR (Tempo Médio)"
+
+msgid "New Notice"
+msgstr "Novo Aviso"
+
+msgid "New update on notice timeline"
+msgstr "Nova atualização na timeline do aviso"
+
+msgid "No active outage or maintenance notices for this category at the moment."
+msgstr "Nenhum aviso de indisponibilidade ou manutenção ativo para esta categoria no momento."
+
+msgid "No active outages or notices at the moment."
+msgstr "Nenhuma indisponibilidade ou aviso ativo no momento."
+
+msgid "No categories affected in the selected period."
+msgstr "Nenhuma categoria afetada no período selecionado."
+
+msgid "No categories linked yet. Link at least one category to trigger alerts on ticket creation."
+msgstr "Nenhuma categoria vinculada. Vincule ao menos uma categoria para exibir o alerta na abertura de chamados."
+
+msgid "No incidents resolved in recent days."
+msgstr "Nenhum incidente encerrado nos últimos dias."
+
+msgid "No notices found for the selected filters."
+msgstr "Nenhum alerta encontrado para os filtros informados."
+
+msgid "No scheduled maintenance at the moment."
+msgstr "Nenhuma manutenção programada no momento."
+
+msgid "No subscribers yet."
+msgstr "Nenhum inscrito até o momento."
+
+msgid "No updates posted yet."
+msgstr "Nenhuma atualização publicada ainda."
+
+msgid "None"
+msgstr "Nenhum"
+
+msgid "Notice / Categories"
+msgstr "Aviso / Categorias"
+
+msgid "Notice ID"
+msgstr "ID do Aviso"
+
+msgid "Notice resolved"
+msgstr "Aviso normalizado / resolvido"
+
+msgid "Notice subscribers (\"Notify me when resolved\")"
+msgstr "Inscritos no aviso (\"Me avise quando normalizar\")"
+
+msgid "Notice Title"
+msgstr "Título do Aviso"
+
+msgid "Notice title is required."
+msgstr "O título do aviso é obrigatório."
+
+msgid "Notice type"
+msgstr "Tipo de aviso"
+
+msgid "Notices"
+msgstr "Avisos"
+
+msgid "Notices in Period"
+msgstr "Alertas no Período"
+
+msgid "Notified at"
+msgstr "Notificado em"
+
+msgid "Notify me when resolved"
+msgstr "Me avise quando normalizar"
+
+msgid "Open Statusboard"
+msgstr "Abrir Quadro de Avisos"
+
+msgid "Open the alert and acknowledge it before submitting the ticket."
+msgstr "Abra o aviso e confirme ciência antes de enviar o chamado."
+
+msgid "Optional access token for Public Board"
+msgstr "Token opcional de acesso ao Painel Público"
+
+msgid "Optional: enter the related Ticket/Problem/Change ID to show a reference link or auto-link newly created tickets."
+msgstr "Opcional: informe o ID do chamado/problema/mudança relacionado para exibir referência ou vincular novos chamados."
+
+msgid "Or external email"
+msgstr "Ou e-mail externo"
+
+msgid "Our team is already working on this incident/maintenance. Click \"Notify me when resolved\" above to be notified automatically once service is restored."
+msgstr "Nossa equipe já está atuando neste incidente/manutenção. Clique em \"Me avise quando normalizar\" acima para ser notificado automaticamente assim que o serviço retornar."
+
+msgid "Outage"
+msgstr "Indisponibilidade"
+
+msgid "Outage & Maintenance Notices"
+msgstr "Avisos de Indisponibilidade e Manutenções"
+
+msgid "Outage Notices"
+msgstr "Avisos de Indisponibilidade"
+
+msgid "outages"
+msgstr "indisp."
+
+msgid "Outages"
+msgstr "Indisponibilidades"
+
+msgid "Parent item ID (Ticket / Problem / Change)"
+msgstr "ID do item pai (Ticket / Problema / Mudança)"
+
+msgid "Parent item type"
+msgstr "Tipo de item pai"
+
+msgid "Partial service degradation"
+msgstr "Degradação parcial de serviços"
+
+msgid "People / Views"
+msgstr "Pessoas / Exib."
+
+msgid "People Reached"
+msgstr "Pessoas Alcançadas"
+
+msgid "Permissions"
+msgstr "Permissões"
+
+msgid "Permissions — Statusboard"
+msgstr "Permissões — Quadro de Avisos"
+
+msgid "Please acknowledge the active notice \"%s\" before creating this ticket."
+msgstr "Confirme a ciência do aviso ativo \"%s\" antes de abrir este chamado."
+
+msgid "Please enter a valid email address."
+msgstr "Informe um endereço de e-mail válido."
+
+msgid "Please enter the update message."
+msgstr "Informe o texto da atualização."
+
+msgid "Please review the information below before creating your ticket."
+msgstr "Verifique as informações abaixo antes de prosseguir com a abertura do chamado."
+
+msgid "Post timeline update"
+msgstr "Publicar atualização na timeline"
+
+msgid "Post update"
+msgstr "Publicar atualização"
+
+msgid "Pre-notice before start (minutes)"
+msgstr "Aviso prévio antes do início (minutos)"
+
+msgid "Print / PDF"
+msgstr "Imprimir / PDF"
+
+msgid "Proceed (Technician Mode)"
+msgstr "Prosseguir (Modo Técnico)"
+
+msgid "Propagate alert to child subcategories"
+msgstr "Propagar alerta para subcategorias filhas"
+
+msgid "Public Board"
+msgstr "Painel Público"
+
+msgid "Public notice not found."
+msgstr "Aviso público não encontrado."
+
+msgid "Purge"
+msgstr "Excluir permanentemente"
+
+msgid "Quick range:"
+msgstr "Atalhos:"
+
+msgid "Recent History (last %d days)"
+msgstr "Histórico Recente (últimos %d dias)"
+
+msgid "records"
+msgstr "registros"
+
+msgid "Ref."
+msgstr "Ref.:"
+
+msgid "Remove link"
+msgstr "Remover vínculo"
+
+msgid "Reports"
+msgstr "Relatórios"
+
+msgid "Reports — Statusboard"
+msgstr "Relatórios — Quadro de Avisos"
+
+msgid "Reports — Statusboard & Downtime"
+msgstr "Relatórios — Quadro de Avisos e Indisponibilidades"
+
+msgid "Require confirmation before creating ticket"
+msgstr "Exigir confirmação antes de abrir chamado"
+
+msgid "Requires confirmation on creation"
+msgstr "Exige confirmação na abertura"
+
+msgid "resolved"
+msgstr "resolvidos"
+
+msgid "Resolved"
+msgstr "Resolvido"
+
+msgid "Resolved at"
+msgstr "Normalizado em"
+
+msgid "Resolved at:"
+msgstr "Normalizado em:"
+
+msgid "Resolved history window (days)"
+msgstr "Dias de histórico resolvido no quadro"
+
+msgid "Resolved in the last %d days"
+msgstr "Resolvidos nos últimos %d dias"
+
+msgid "Resource"
+msgstr "Recurso"
+
+msgid "Save permissions"
+msgstr "Salvar permissões"
+
+msgid "Save settings"
+msgstr "Salvar configurações"
+
+msgid "Saw Alert"
+msgstr "Viram o Alerta"
+
+msgid "Scheduled"
+msgstr "Agendado"
+
+msgid "Scheduled end:"
+msgstr "Término previsto:"
+
+msgid "Scheduled Maintenance"
+msgstr "Manutenção Programada"
+
+msgid "Scheduled maintenance in progress"
+msgstr "Manutenção programada em andamento"
+
+msgid "Scheduled maintenance starting soon"
+msgstr "Manutenção programada em breve"
+
+msgid "Search by title or description..."
+msgstr "Buscar por título ou descrição..."
+
+msgid "Selecting \"Resolved\" will automatically resolve this notice and notify subscribers."
+msgstr "Selecionar \"Resolvido\" encerrará o aviso automaticamente e notificará os inscritos."
+
+msgid "Sending..."
+msgstr "Enviando..."
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Settings saved successfully."
+msgstr "Configurações salvas com sucesso."
+
+msgid "Severity"
+msgstr "Severidade"
+
+msgid "Severity:"
+msgstr "Severidade:"
+
+msgid "Show on Home dashboard card (Central / Self-Service)"
+msgstr "Exibir no card da página inicial (Central / Self-Service)"
+
+msgid "Show on Public Status Board (when enabled)"
+msgstr "Exibir no Painel Público (quando habilitado)"
+
+msgid "Start"
+msgstr "Início"
+
+msgid "Start / Resolved"
+msgstr "Início / Normalizado"
+
+msgid "Start date"
+msgstr "Data de Início"
+
+msgid "Start date/time"
+msgstr "Data/hora de início"
+
+msgid "Start:"
+msgstr "Início:"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Statusboard"
+msgstr "Quadro de Avisos"
+
+msgid "Statusboard (Outages & Maintenance)"
+msgstr "Quadro de Avisos (Statusboard)"
+
+msgid "Statusboard (Overview)"
+msgstr "Quadro de Avisos (Painel)"
+
+msgid "Statusboard Automation"
+msgstr "Automação do Quadro de Avisos"
+
+msgid "Statusboard Settings"
+msgstr "Configurações do Quadro de Avisos"
+
+msgid "Statusboard Title"
+msgstr "Título do Quadro de Avisos"
+
+msgid "Statusboard URL"
+msgstr "URL no Quadro de Avisos"
+
+msgid "Subscribe"
+msgstr "Inscrever"
+
+msgid "Subscribed"
+msgstr "Inscrito"
+
+msgid "Subscribed at"
+msgstr "Inscrito em"
+
+msgid "Subscribers"
+msgstr "Inscritos"
+
+msgid "subscribers"
+msgstr "inscritos"
+
+msgid "Subscription confirmed! You will receive an email once resolved."
+msgstr "Inscrição confirmada! Você receberá um e-mail quando normalizar."
+
+msgid "Subscription removed successfully."
+msgstr "Inscrição removida com sucesso."
+
+msgid "Technician Mode (Bypass):"
+msgstr "Modo Técnico (Bypass):"
+
+msgid "The notice \"%s\" has been marked as resolved.\n\n%s\n\nView on Statusboard: %s"
+msgstr "O aviso \"%s\" foi marcado como normalizado/resolvido.\n\n%s\n\nAcompanhe no Quadro de Avisos: %s"
+
+msgid "The notice <strong>%s</strong> has been marked as <strong>resolved</strong>."
+msgstr "O aviso <strong>%s</strong> foi marcado como <strong>normalizado/resolvido</strong>."
+
+msgid "this category is blocked for end users due to an active notice, but your profile is allowed to proceed."
+msgstr "esta categoria está bloqueada para usuários finais devido ao aviso ativo, mas seu perfil possui permissão para prosseguir."
+
+msgid "This category only"
+msgstr "Somente esta categoria"
+
+msgid "This year"
+msgstr "Este ano"
+
+msgid "Ticket Behavior"
+msgstr "Comportamento no Chamado"
+
+msgid "Ticket creation behavior"
+msgstr "Comportamento na abertura de chamado"
+
+msgid "Ticket creation blocked on category"
+msgstr "Abertura bloqueada na categoria"
+
+msgid "Ticket creation is blocked due to an active notice for this category."
+msgstr "Abertura bloqueada devido a um aviso ativo nesta categoria."
+
+msgid "Ticket creation is blocked for this category"
+msgstr "Abertura de chamado bloqueada para esta categoria"
+
+msgid "Ticket creation is temporarily blocked due to an active notice: \"%s\". Check the Statusboard for updates."
+msgstr "Abertura de chamado temporariamente bloqueada devido ao aviso ativo: \"%s\". Acompanhe pelo Quadro de Avisos."
+
+msgid "Tickets"
+msgstr "Chamados"
+
+msgid "Tickets Opened"
+msgstr "Chamados Abertos"
+
+msgid "Tickets opened during alert"
+msgstr "Chamados abertos com alerta"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "To"
+msgstr "Até"
+
+msgid "to"
+msgstr "até"
+
+msgid "Toggle subcategory inheritance"
+msgstr "Alternar herança de subcategorias"
+
+msgid "Total Downtime"
+msgstr "Tempo Indisponível"
+
+msgid "total views"
+msgstr "exibições totais"
+
+msgid "Total Views"
+msgstr "Total de Exibições"
+
+msgid "Track active outages, service degradations, and scheduled maintenance windows."
+msgstr "Acompanhe indisponibilidades ativas, degradações e janelas de manutenção programada."
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Type / Sev."
+msgstr "Tipo / Sev."
+
+msgid "Understood (close alert)"
+msgstr "Entendi (fechar aviso)"
+
+msgid "Understood, continue"
+msgstr "Entendi, continuar abertura"
+
+msgid "Unique Viewers"
+msgstr "Pessoas que Viram"
+
+msgid "Update"
+msgstr "Atualização"
+
+msgid "Update / Resolve"
+msgstr "Atualizar / Resolver"
+
+msgid "Update history"
+msgstr "Histórico de atualizações"
+
+msgid "Update message"
+msgstr "Mensagem da atualização"
+
+msgid "Update stage / status"
+msgstr "Estágio / Status da atualização"
+
+msgid "Updated at:"
+msgstr "Atualizado em:"
+
+msgid "Updates"
+msgstr "Atualizações"
+
+msgid "Updates Timeline"
+msgstr "Timeline de Atualizações"
+
+msgid "User"
+msgstr "Usuário"
+
+msgid "Users awaiting resolution notification"
+msgstr "Usuários aguardando notificação de normalização"
+
+msgid "View"
+msgstr "Visualizar"
+
+msgid "View alert"
+msgstr "Ver alerta"
+
+msgid "View full board"
+msgstr "Ver quadro completo"
+
+msgid "views"
+msgstr "exib."
+
+msgid "Visibility & Notifications"
+msgstr "Visibilidade e Notificações"
+
+msgid "Visible on Public Board"
+msgstr "Visível no Painel Público"
+
+msgid "When any of these categories is selected during ticket creation or in a native form, the alert pop-up is displayed automatically."
+msgstr "Ao selecionar qualquer uma destas categorias na abertura de chamado ou formulário, o alerta será exibido automaticamente."
+
+msgid "While alert was active"
+msgstr "Mesmo com alerta ativo"
+
+msgid "Yes (inherits to children)"
+msgstr "Sim (herda para filhas)"
+
+msgid "You will be notified as soon as service is restored."
+msgstr "Você será avisado assim que o serviço normalizar."

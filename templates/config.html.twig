@@ -1,0 +1,81 @@
+<div class="container-xl py-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h2 class="mb-0">
+            <i class="ti ti-settings me-2"></i>
+            {{ __('Statusboard Settings', 'statusboard') }}
+        </h2>
+        <div class="btn-list">
+            <a href="{{ board_url }}" class="btn statusboard-btn-navy">
+                <i class="ti ti-layout-dashboard me-1"></i>
+                {{ __('Open Statusboard', 'statusboard') }}
+            </a>
+            <a href="{{ reports_url }}" class="btn btn-outline-secondary">
+                <i class="ti ti-chart-bar me-1"></i>
+                {{ __('Reports', 'statusboard') }}
+            </a>
+            {% if config.public_board_enabled %}
+                <a href="{{ public_url }}" target="_blank" class="btn btn-outline-secondary">
+                    <i class="ti ti-world me-1"></i>
+                    {{ __('Public Board', 'statusboard') }}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="post" action="{{ form_action }}" class="card">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <label class="form-label">{{ __('Statusboard Title', 'statusboard') }}</label>
+                    <input type="text" name="board_title" class="form-control" value="{{ config.board_title }}" {{ can_edit ? '' : 'disabled' }}>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">{{ __('Resolved history window (days)', 'statusboard') }}</label>
+                    <input type="number" name="show_resolved_days" min="1" max="90" class="form-control" value="{{ config.show_resolved_days }}" {{ can_edit ? '' : 'disabled' }}>
+                </div>
+
+                <div class="col-md-8">
+                    <label class="form-label">{{ __('Optional access token for Public Board', 'statusboard') }}</label>
+                    <input type="text" name="public_board_token" class="form-control" value="{{ config.public_board_token }}" placeholder="{{ __('Leave empty for open access', 'statusboard') }}" {{ can_edit ? '' : 'disabled' }}>
+                    <div class="form-hint">{{ __('If set, the Public Board URL requires ?token=<value>.', 'statusboard') }}</div>
+                </div>
+
+                <div class="col-12">
+                    <hr class="my-2">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="enable_central_widget" value="1" {% if config.enable_central_widget %}checked{% endif %} {{ can_edit ? '' : 'disabled' }}>
+                                <span class="form-check-label">{{ __('Enable Home dashboard widget (Central / Self-Service)', 'statusboard') }}</span>
+                            </label>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="enable_form_integration" value="1" {% if config.enable_form_integration %}checked{% endif %} {{ can_edit ? '' : 'disabled' }}>
+                                <span class="form-check-label">{{ __('Enable category alerts on GLPI 12 native Forms', 'statusboard') }}</span>
+                            </label>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="public_board_enabled" value="1" {% if config.public_board_enabled %}checked{% endif %} {{ can_edit ? '' : 'disabled' }}>
+                                <span class="form-check-label">{{ __('Enable Public Board (unauthenticated access)', 'statusboard') }}</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if can_edit %}
+            <div class="card-footer text-end">
+                <button type="submit" name="update" value="1" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-1"></i>
+                    {{ __('Save settings', 'statusboard') }}
+                </button>
+            </div>
+        {% endif %}
+    </form>
+</div>

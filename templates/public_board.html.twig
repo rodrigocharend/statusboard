@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ board_title }} — Status</title>
+    <link rel="stylesheet" href="{{ css_url }}">
+</head>
+<body class="sb-public-body sb-light-mode">
+    <div class="sb-public-wrapper">
+        <header class="sb-public-header">
+            <div>
+                <h1 class="sb-public-title">{{ board_title }}</h1>
+                <div class="sb-public-subtitle">
+                    <span id="sb-last-sync">{{ __('Updated at:', 'statusboard') }} {{ board.generated_at }}</span>
+                    · {{ __('Auto-refresh every', 'statusboard') }} {{ refresh_seconds }}s
+                </div>
+            </div>
+            <div class="sb-public-header-right">
+                <div id="sb-clock" class="sb-clock"></div>
+            </div>
+        </header>
+
+        <section id="sb-health-banner" class="sb-health sb-health-{{ board.overall_status }}">
+            <div class="sb-health-text" id="sb-health-label">{{ board.overall_label }}</div>
+            <div class="sb-health-metrics" id="sb-health-metrics">
+                <span><strong>{{ board.counts.active }}</strong> {{ __('Active', 'statusboard') }}</span>
+                <span><strong>{{ board.counts.scheduled }}</strong> {{ __('Scheduled', 'statusboard') }}</span>
+                <span><strong>{{ board.counts.resolved }}</strong> {{ __('Resolved', 'statusboard') }}</span>
+            </div>
+        </section>
+
+        <main class="sb-grid">
+            <section class="sb-section sb-section-active">
+                <h2 class="sb-section-title">{{ __('Active Incidents & Outages', 'statusboard') }}</h2>
+                <div id="sb-active-list" class="sb-cards"></div>
+            </section>
+
+            <section class="sb-section sb-section-scheduled">
+                <h2 class="sb-section-title">{{ __('Scheduled Maintenance', 'statusboard') }}</h2>
+                <div id="sb-scheduled-list" class="sb-cards"></div>
+            </section>
+
+            <section class="sb-section sb-section-resolved">
+                <h2 class="sb-section-title">{{ __('Resolved in the last %d days', 'statusboard')|format(resolved_days) }}</h2>
+                <div id="sb-resolved-list" class="sb-cards"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="sb-sub-modal" class="sb-modal" hidden>
+        <div class="sb-modal-dialog">
+            <h3>{{ __('Notify me when resolved', 'statusboard') }}</h3>
+            <p id="sb-sub-modal-title" class="sb-muted"></p>
+            <form id="sb-sub-form">
+                <input type="hidden" id="sb-sub-notice-id" value="">
+                <input type="email" id="sb-sub-email" class="sb-input" required placeholder="your.email@company.com">
+                <div id="sb-sub-feedback" class="sb-feedback"></div>
+                <div class="sb-modal-actions">
+                    <button type="button" id="sb-sub-cancel" class="sb-btn">{{ __('Cancel', 'statusboard') }}</button>
+                    <button type="submit" class="sb-btn sb-btn-primary">{{ __('Subscribe', 'statusboard') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const initialData = {{ board|json_encode|raw }};
+            const dataUrl = {{ data_url|json_encode|raw }};
+            const subscribeUrl = {{ subscribe_url|json_encode|raw }};
+            const refreshMs = {{ refresh_seconds }} * 1000;
+            const labels = {
+                updatedAt: {{ __('Updated at:', 'statusboard')|json_encode|raw }},
+                active: {{ __('Active', 'statusboard')|json_encode|raw }},
+                scheduled: {{ __('Scheduled', 'statusboard')|json_encode|raw }},
+                resolved: {{ __('Resolved', 'statusboard')|json_encode|raw }},
+                notifyMe: {{ __('Notify me when resolved', 'statusboard')|json_encode|raw }},
+                start: {{ __('Start:', 'statusboard')|json_encode|raw }},
+                eta: {{ __('ETA:', 'statusboard')|json_encode|raw }},
+                resolvedAt: {{ __('Resolved at:', 'statusboard')|json_encode|raw }},
+                location: {{ __('Location:', 'statusboard')|json_encode|raw }},
+                emptyActive: {{ __('No active outages or notices at the moment.', 'statusboard')|json_encode|raw }},
+                emptyScheduled: {{ __('No scheduled maintenance at the moment.', 'statusboard')|json_encode|raw }},
+                emptyResolved: {{ __('No incidents resolved in recent days.', 'statusboard')|json_encode|raw }},
+                sending: {{ __('Sending...', 'statusboard')|json_encode|raw }},
+                connError: {{ __('Error connecting to server.', 'statusboard')|json_encode|raw }}
+            };
+
+            function esc(str) {
+                const div = document.createElement('div');
+                div.textContent = str == null ? '' : String(str);
+                return div.innerHTML;
+            }
+
+            function renderNoticeCard(item, showResolved) {
+                const cats = (item.categories || []).map(c => `<span class="sb-chip">${esc(c.name)}</span>`).join('');
+                const latest = item.latest_update
+                    ? `<div class="sb-latest"><strong>${esc(item.latest_update.status_label)}</strong> (${esc(item.latest_update.date_fmt)}): ${esc(item.latest_update.content_text)}</div>`
+                    : '';
+                const subBtn = (!showResolved && item.allow_subscriptions)
+                    ? `<button type="button" class="sb-btn sb-btn-sm js-public-sub" data-id="${item.id}" data-name="${esc(item.name)}">🔔 ${esc(labels.notifyMe)} (${item.subscribers_count || 0})</button>`
+                    : '';
+
+                const meta = [];
+                if (item.date_start_fmt) meta.push(`${esc(labels.start)} ${esc(item.date_start_fmt)}`);
+                if (item.date_end_fmt) meta.push(`${esc(labels.eta)} ${esc(item.date_end_fmt)}`);
+                if (showResolved && item.date_resolved_fmt) meta.push(`${esc(labels.resolvedAt)} ${esc(item.date_resolved_fmt)}`);
+                if (item.location_name) meta.push(`${esc(labels.location)} ${esc(item.location_name)}`);
+
+                return `
+                    <article class="sb-card sb-sev-${esc(item.severity)}">
+                        <div class="sb-card-top">
+                            <div class="sb-badges">
+                                <span class="sb-badge sb-badge-${esc(item.severity_color)}">${esc(item.notice_type_label)}</span>
+                                <span class="sb-badge sb-badge-muted">${esc(item.severity_label)}</span>
+                            </div>
+                            ${subBtn}
+                        </div>
+                        <h3 class="sb-card-title">${esc(item.name)}</h3>
+                        <div class="sb-card-desc">${item.content_html || ''}</div>
+                        ${cats ? `<div class="sb-chips">${cats}</div>` : ''}
+                        ${latest}
+                        ${meta.length ? `<div class="sb-meta">${meta.join(' · ')}</div>` : ''}
+                    </article>
+                `;
+            }
+
+            function renderBoard(data) {
+                const banner = document.getElementById('sb-health-banner');
+                banner.className = 'sb-health sb-health-' + (data.overall_status || 'operational');
+                document.getElementById('sb-health-label').textContent = data.overall_label || '';
+                document.getElementById('sb-health-metrics').innerHTML =
+                    `<span><strong>${data.counts.active}</strong> ${esc(labels.active)}</span>` +
+                    `<span><strong>${data.counts.scheduled}</strong> ${esc(labels.scheduled)}</span>` +
+                    `<span><strong>${data.counts.resolved}</strong> ${esc(labels.resolved)}</span>`;
+                document.getElementById('sb-last-sync').textContent = labels.updatedAt + ' ' + (data.generated_at || '');
+
+                const activeEl = document.getElementById('sb-active-list');
+                activeEl.innerHTML = data.active.length
+                    ? data.active.map(i => renderNoticeCard(i, false)).join('')
+                    : `<div class="sb-empty">✅ ${esc(labels.emptyActive)}</div>`;
+
+                const schedEl = document.getElementById('sb-scheduled-list');
+                schedEl.innerHTML = data.scheduled.length
+                    ? data.scheduled.map(i => renderNoticeCard(i, false)).join('')
+                    : `<div class="sb-empty">${esc(labels.emptyScheduled)}</div>`;
+
+                const resEl = document.getElementById('sb-resolved-list');
+                if (resEl) {
+                    resEl.innerHTML = data.resolved.length
+                        ? data.resolved.map(i => renderNoticeCard(i, true)).join('')
+                        : `<div class="sb-empty">${esc(labels.emptyResolved)}</div>`;
+                }
+            }
+
+            function updateClock() {
+                const el = document.getElementById('sb-clock');
+                if (el) {
+                    el.textContent = new Date().toLocaleTimeString();
+                }
+            }
+
+            async function poll() {
+                try {
+                    const res = await fetch(dataUrl, { headers: { 'Accept': 'application/json' } });
+                    if (res.ok) {
+                        renderBoard(await res.json());
+                    }
+                } catch (err) {
+                    // ignore transient network errors
+                }
+            }
+
+            renderBoard(initialData);
+            updateClock();
+            setInterval(updateClock, 1000);
+            setInterval(poll, refreshMs);
+
+            const modal = document.getElementById('sb-sub-modal');
+            const form = document.getElementById('sb-sub-form');
+            const feedback = document.getElementById('sb-sub-feedback');
+
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('.js-public-sub');
+                if (!btn) return;
+                document.getElementById('sb-sub-notice-id').value = btn.dataset.id;
+                document.getElementById('sb-sub-modal-title').textContent = btn.dataset.name;
+                feedback.textContent = '';
+                modal.hidden = false;
+                document.getElementById('sb-sub-email').focus();
+            });
+
+            document.getElementById('sb-sub-cancel').addEventListener('click', function () {
+                modal.hidden = true;
+            });
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const noticeId = parseInt(document.getElementById('sb-sub-notice-id').value, 10);
+                const email = document.getElementById('sb-sub-email').value.trim();
+                feedback.textContent = labels.sending;
+
+                try {
+                    const res = await fetch(subscribeUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ notice_id: noticeId, email: email })
+                    });
+                    const data = await res.json();
+                    feedback.textContent = data.message || '';
+                    if (data.success) {
+                        poll();
+                        setTimeout(() => { modal.hidden = true; form.reset(); }, 1200);
+                    }
+                } catch (err) {
+                    feedback.textContent = labels.connError;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

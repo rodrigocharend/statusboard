@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <name>Statusboard</name>
+    <key>statusboard</key>
+    <state>stable</state>
+    <logo>https://raw.githubusercontent.com/rodrigocharend/statusboard/main/logo.png</logo>
+    <description>
+        <short>
+            <en>Outage and maintenance status board linked to ITIL categories with real-time alerts on ticket creation, subscriptions, and availability reports.</en>
+            <pt>Quadro de avisos de indisponibilidade e manutenções vinculado a categorias ITIL com alertas em tempo real na abertura de chamados, inscrições e relatórios.</pt>
+            <es>Tablero de avisos de indisponibilidad y mantenimientos vinculado a categorías ITIL con alertas en tiempo real al crear tickets, suscripciones e informes.</es>
+            <fr>Tableau d'avis d'indisponibilité et de maintenance lié aux catégories ITIL avec alertes en temps réel à la création de tickets, abonnements et rapports.</fr>
+        </short>
+        <long>
+            <en><![CDATA[Statusboard adds an Outage & Scheduled Maintenance Status Board directly to GLPI 12, linked to ITIL Categories (with automatic inheritance for child subcategories).
+
+Key features:
+- Real-time centered modal pop-up when selecting an affected ITIL category on Ticket creation, Self-Service, and GLPI 12 native Forms (/Form/Render/{id}).
+- Per-notice configurable behavior (enforced on frontend and backend): Informative, Require user confirmation, or Block ticket creation (with technician bypass right).
+- Optional parent Ticket / Problem / Change link with automatic linking of newly opened tickets.
+- Update timeline and one-click "Notify me when resolved" subscriptions via GLPI notifications.
+- Native Self-Service top navbar entry and adaptive Home dashboard widget.
+- Built-in Managerial Reports: downtime & estimated uptime (%) per ITIL category, MTTR, unique alert viewers, tickets opened during active alerts, estimated deflection rate, CSV export, and print/PDF layout.
+- Automated scheduling and auto-resolution via native GLPI CronTask.]]></en>
+            <pt><![CDATA[O Statusboard adiciona um Quadro de Avisos de Indisponibilidade e Manutenções Programadas diretamente ao GLPI 12, vinculado a Categorias ITIL (com herança automática para subcategorias filhas).
+
+Principais recursos:
+- Pop-up centralizado em tempo real ao selecionar uma categoria afetada na abertura de chamados, Self-Service e Formulários nativos do GLPI 12 (/Form/Render/{id}).
+- Comportamento configurável por aviso (validado no frontend e backend): Informativo, Exigir confirmação ou Bloquear abertura (com permissão de bypass para técnicos).
+- Vínculo opcional com Ticket / Problema / Mudança pai e vinculação automática de novos chamados.
+- Timeline de atualizações e inscrição com 1 clique "Me avise quando normalizar" via notificações do GLPI.
+- Item nativo no menu superior do Self-Service e widget adaptativo na página inicial.
+- Relatórios Gerenciais integrados: tempo indisponível e uptime estimado (%) por categoria ITIL, MTTR, pessoas únicas que viram o alerta, chamados abertos com alerta ativo, taxa de deflexão, exportação CSV e impressão/PDF.
+- Agendamento e resolução automática via CronTask nativa do GLPI.]]></pt>
+            <es><![CDATA[Statusboard añade un Tablero de Avisos de Indisponibilidad y Mantenimientos Programados a GLPI 12, vinculado a Categorías ITIL (con herencia automática para subcategorías hijas).
+
+Características principales:
+- Ventana emergente en tiempo real al seleccionar una categoría afectada en la creación de tickets, Autoservicio y Formularios nativos de GLPI 12.
+- Comportamiento configurable por aviso (frontend y backend): Informativo, Requerir confirmación o Bloquear apertura (con permiso de bypass para técnicos).
+- Vínculo opcional con Ticket / Problema / Cambio padre y asociación automática de nuevos tickets.
+- Línea de tiempo de actualizaciones y suscripción "Avísame cuando se normalice" con 1 clic.
+- Acceso nativo en la barra superior de Autoservicio y widget adaptable en la página de inicio.
+- Informes de gestión: tiempo de inactividad y disponibilidad estimada (%) por categoría ITIL, MTTR, usuarios únicos que vieron la alerta, tickets abiertos, tasa de deflexión y exportación CSV.]]></es>
+            <fr><![CDATA[Statusboard ajoute un Tableau d'Avis d'Indisponibilité et de Maintenances Planifiées dans GLPI 12, lié aux Catégories ITIL (avec héritage automatique vers les sous-catégories).
+
+Fonctionnalités principales :
+- Fenêtre modale en temps réel lors de la sélection d'une catégorie affectée dans la création de ticket, le Libre-Service et les Formulaires natifs de GLPI 12.
+- Comportement configurable par avis (frontend et backend) : Informatif, Confirmation requise ou Blocage de création (avec droit de contournement pour les techniciens).
+- Lien optionnel vers un Ticket / Problème / Changement parent avec liaison automatique des nouveaux tickets.
+- Chronologie des mises à jour et abonnement en 1 clic « Prévenez-moi au rétablissement ».
+- Entrée native dans la barre supérieure du Libre-Service et widget adaptatif sur la page d'accueil.
+- Rapports de gestion : temps d'indisponibilité et disponibilité estimée (%) par catégorie ITIL, MTTR, utilisateurs uniques ayant vu l'alerte, tickets ouverts, taux de déflexion et export CSV.]]></fr>
+        </long>
+    </description>
+    <homepage>https://github.com/rodrigocharend/statusboard</homepage>
+    <download>https://github.com/rodrigocharend/statusboard/releases</download>
+    <issues>https://github.com/rodrigocharend/statusboard/issues</issues>
+    <readme>https://raw.githubusercontent.com/rodrigocharend/statusboard/main/README.md</readme>
+    <authors>
+        <author>Rodrigo Charão Arend</author>
+    </authors>
+    <versions>
+        <version>
+            <num>1.0.0</num>
+            <compatibility>~12.0</compatibility>
+            <download_url>https://github.com/rodrigocharend/statusboard/releases/download/v1.0.0/statusboard-1.0.0.tar.gz</download_url>
+        </version>
+    </versions>
+    <langs>
+        <lang>en_US</lang>
+        <lang>pt_BR</lang>
+        <lang>es_ES</lang>
+        <lang>fr_FR</lang>
+    </langs>
+    <license>GPLv3+</license>
+    <tags>
+        <en>
+            <tag>Status Board</tag>
+            <tag>Outage</tag>
+            <tag>Maintenance</tag>
+            <tag>Helpdesk</tag>
+            <tag>Alerts</tag>
+            <tag>ITIL</tag>
+            <tag>Reports</tag>
+        </en>
+        <pt>
+            <tag>Quadro de Avisos</tag>
+            <tag>Indisponibilidade</tag>
+            <tag>Manutenção</tag>
+            <tag>Helpdesk</tag>
+            <tag>Alertas</tag>
+            <tag>Relatórios</tag>
+        </pt>
+        <es>
+            <tag>Tablero de Estado</tag>
+            <tag>Indisponibilidad</tag>
+            <tag>Mantenimiento</tag>
+            <tag>Soporte</tag>
+            <tag>Alertas</tag>
+        </es>
+        <fr>
+            <tag>Tableau de Statut</tag>
+            <tag>Indisponibilité</tag>
+            <tag>Maintenance</tag>
+            <tag>Assistance</tag>
+            <tag>Alertes</tag>
+        </fr>
+    </tags>
+</root>

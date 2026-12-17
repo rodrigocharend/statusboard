@@ -1,0 +1,98 @@
+{% import "components/form/fields_macros.html.twig" as fields %}
+
+<div class="container-fluid px-2 py-3">
+    {% if can_edit %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-bell-plus me-2"></i>
+                    {{ __('Add subscriber manually', 'statusboard') }}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ form_action }}" class="row g-3 align-items-end">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="plugin_statusboard_notices_id" value="{{ notice.getID() }}">
+
+                    <div class="col-md-5">
+                        {{ fields.dropdownField(
+                            'User',
+                            'users_id',
+                            0,
+                            __('GLPI User', 'statusboard'),
+                            { full_width: true }
+                        ) }}
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label">{{ __('Or external email', 'statusboard') }}</label>
+                        <input type="email" name="email" class="form-control" placeholder="user@company.com">
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit" name="add" value="1" class="btn btn-primary w-100">
+                            <i class="ti ti-plus me-1"></i>
+                            {{ __('Subscribe', 'statusboard') }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ __('Users awaiting resolution notification', 'statusboard') }}</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ __('User', 'statusboard') }}</th>
+                        <th>{{ __('Email', 'statusboard') }}</th>
+                        <th>{{ __('Subscribed at', 'statusboard') }}</th>
+                        <th>{{ __('Notified at', 'statusboard') }}</th>
+                        {% if can_edit %}
+                            <th class="w-1 text-end">{{ __('Actions', 'statusboard') }}</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if subscribers is empty %}
+                        <tr>
+                            <td colspan="{{ can_edit ? 5 : 4 }}" class="text-center text-muted py-4">
+                                {{ __('No subscribers yet.', 'statusboard') }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        {% for sub in subscribers %}
+                            <tr>
+                                <td>{{ sub.user_name }}</td>
+                                <td>{{ sub.email }}</td>
+                                <td>{{ sub.date_fmt }}</td>
+                                <td>
+                                    {% if sub.notified_fmt %}
+                                        <span class="badge bg-green-lt">{{ sub.notified_fmt }}</span>
+                                    {% else %}
+                                        <span class="badge bg-yellow-lt">{{ __('Awaiting resolution', 'statusboard') }}</span>
+                                    {% endif %}
+                                </td>
+                                {% if can_edit %}
+                                    <td class="text-end">
+                                        <form method="post" action="{{ form_action }}" class="d-inline">
+                                            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                            <input type="hidden" name="id" value="{{ sub.id }}">
+                                            <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger">
+                                                <i class="ti ti-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

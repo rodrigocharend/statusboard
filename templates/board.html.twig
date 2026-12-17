@@ -1,0 +1,350 @@
+<div class="container-fluid px-4 py-3 statusboard-page">
+    {# Header & Action Buttons #}
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h2 class="page-title mb-1 d-flex align-items-center">
+                <i class="ti ti-broadcast me-2" style="color: var(--glpi-mainmenu-bg, #2f3f64);"></i>
+                {{ board_title }}
+            </h2>
+            <div class="text-muted small">
+                {{ __('Track active outages, service degradations, and scheduled maintenance windows.', 'statusboard') }}
+            </div>
+        </div>
+        <div class="btn-list">
+            {% if public_enabled %}
+                <a href="{{ public_url }}" target="_blank" class="btn btn-outline-secondary">
+                    <i class="ti ti-world me-1"></i>
+                    {{ __('Public Board', 'statusboard') }}
+                </a>
+            {% endif %}
+            {% if can_manage %}
+                <a href="{{ reports_url }}" class="btn statusboard-btn-navy">
+                    <i class="ti ti-chart-bar me-1"></i>
+                    {{ __('Reports', 'statusboard') }}
+                </a>
+                <a href="{{ list_url }}" class="btn statusboard-btn-navy">
+                    <i class="ti ti-list me-1"></i>
+                    {{ __('Manage', 'statusboard') }}
+                </a>
+            {% endif %}
+            {% if can_create %}
+                <a href="{{ add_url }}" class="btn btn-primary">
+                    <i class="ti ti-plus me-1"></i>
+                    {{ __('New Notice', 'statusboard') }}
+                </a>
+            {% endif %}
+            {% if can_config %}
+                <a href="{{ config_url }}" class="btn btn-icon btn-outline-secondary" title="{{ __('Settings', 'statusboard') }}">
+                    <i class="ti ti-settings"></i>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    {# Overall Health Banner #}
+    {% set healthClass = {
+        'operational': 'statusboard-health-operational',
+        'maintenance': 'statusboard-health-maintenance',
+        'degraded': 'statusboard-health-degraded',
+        'outage': 'statusboard-health-outage'
+    }[board.overall_status]|default('statusboard-health-operational') %}
+
+    {% set healthIcon = {
+        'operational': 'ti-circle-check',
+        'maintenance': 'ti-tool',
+        'degraded': 'ti-alert-triangle',
+        'outage': 'ti-alert-octagon'
+    }[board.overall_status]|default('ti-circle-check') %}
+
+    <div class="statusboard-health-banner {{ healthClass }} mb-4">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <i class="ti {{ healthIcon }} statusboard-health-icon"></i>
+                <div>
+                    <div class="h2 mb-0 text-white">{{ board.overall_label }}</div>
+                    <div class="small text-white-50">
+                        {{ __('Last board refresh:', 'statusboard') }} {{ board.generated_at }}
+                    </div>
+                </div>
+            </div>
+            <div class="statusboard-health-kpis">
+                <div class="statusboard-health-kpi">
+                    <span class="statusboard-health-kpi-val">{{ board.counts.active }}</span>
+                    <span class="statusboard-health-kpi-lbl">{{ __('Active', 'statusboard') }}</span>
+                </div>
+                <div class="statusboard-health-kpi">
+                    <span class="statusboard-health-kpi-val">{{ board.counts.scheduled }}</span>
+                    <span class="statusboard-health-kpi-lbl">{{ __('Scheduled', 'statusboard') }}</span>
+                </div>
+                <div class="statusboard-health-kpi">
+                    <span class="statusboard-health-kpi-val">{{ board.counts.resolved }}</span>
+                    <span class="statusboard-health-kpi-lbl">{{ __('Resolved', 'statusboard') }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Filters #}
+    <form method="get" action="{{ board_url }}" class="card mb-4 shadow-sm">
+        <div class="card-body py-2">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <div class="input-icon">
+                        <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+                        <input type="text" name="search" class="form-control" value="{{ filters.search }}" placeholder="{{ __('Search by title or description...', 'statusboard') }}">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select name="notice_type" class="form-select">
+                        <option value="">{{ __('All types', 'statusboard') }}</option>
+                        {% for k, label in type_labels %}
+                            <option value="{{ k }}" {% if filters.notice_type == k %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="severity" class="form-select">
+                        <option value="">{{ __('All severities', 'statusboard') }}</option>
+                        {% for k, label in severity_labels %}
+                            <option value="{{ k }}" {% if filters.severity == k %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="ti ti-filter me-1"></i>
+                        {{ __('Filter', 'statusboard') }}
+                    </button>
+                    {% if filters.search or filters.notice_type or filters.severity %}
+                        <a href="{{ board_url }}" class="btn btn-outline-secondary" title="{{ __('Clear filters', 'statusboard') }}">
+                            <i class="ti ti-x"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {# Active Notices #}
+    <div class="mb-4">
+        <h3 class="mb-3 d-flex align-items-center gap-2">
+            <span class="status-dot status-dot-animated bg-red"></span>
+            {{ __('Active Incidents & Notices', 'statusboard') }}
+            <span class="badge bg-red text-white">{{ board.counts.active }}</span>
+        </h3>
+
+        {% if board.active is empty %}
+            <div class="card shadow-sm">
+                <div class="card-body text-center py-4 text-muted">
+                    <i class="ti ti-mood-happy fs-1 text-green mb-2 d-block"></i>
+                    {{ __('No active outages or notices at the moment.', 'statusboard') }}
+                </div>
+            </div>
+        {% else %}
+            <div class="row g-3">
+                {% for notice in board.active %}
+                    <div class="col-12" id="notice-{{ notice.id }}">
+                        <div class="card shadow-sm statusboard-board-card">
+                            <div class="card-status-start bg-{{ notice.severity_color }}"></div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                    <div>
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                            <span class="badge bg-{{ notice.severity_color }} text-white">
+                                                <i class="{{ notice.type_icon }} me-1"></i>
+                                                {{ notice.notice_type_label }}
+                                            </span>
+                                            <span class="badge statusboard-badge-subtle">
+                                                {{ __('Severity:', 'statusboard') }} <strong>{{ notice.severity_label }}</strong>
+                                            </span>
+                                            {% if notice.ticket_behavior == 'block' %}
+                                                <span class="badge bg-red-lt text-red border border-red-lt">
+                                                    <i class="ti ti-ban me-1"></i>
+                                                    {{ __('Ticket creation blocked on category', 'statusboard') }}
+                                                </span>
+                                            {% elseif notice.ticket_behavior == 'confirm' %}
+                                                <span class="badge statusboard-badge-warn">
+                                                    <i class="ti ti-checkbox me-1"></i>
+                                                    {{ __('Requires confirmation on creation', 'statusboard') }}
+                                                </span>
+                                            {% endif %}
+                                            {% if notice.location_name %}
+                                                <span class="badge statusboard-badge-subtle">
+                                                    <i class="ti ti-map-pin me-1"></i>
+                                                    {{ notice.location_name }}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                        <h3 class="mb-1">{{ notice.name }}</h3>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                                        {% if notice.allow_subscriptions %}
+                                            <button type="button"
+                                                    class="btn btn-sm {{ notice.is_subscribed ? 'btn-success text-white' : 'statusboard-btn-navy' }} js-statusboard-subscribe"
+                                                    data-notice-id="{{ notice.id }}"
+                                                    data-subscribed="{{ notice.is_subscribed ? '1' : '0' }}">
+                                                <i class="ti {{ notice.is_subscribed ? 'ti-bell-check' : 'ti-bell-ringing' }} me-1"></i>
+                                                <span class="js-sub-label">
+                                                    {{ notice.is_subscribed ? __('Subscribed', 'statusboard') : __('Notify me when resolved', 'statusboard') }}
+                                                </span>
+                                                <span class="badge bg-white text-dark ms-1 js-sub-count">{{ notice.subscribers_count }}</span>
+                                            </button>
+                                        {% endif %}
+                                        {% if can_manage and notice.form_url %}
+                                            <a href="{{ notice.form_url }}" class="btn btn-sm btn-outline-secondary">
+                                                <i class="ti ti-edit me-1"></i>
+                                                {{ __('Edit', 'statusboard') }}
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="mt-2 statusboard-content">{{ notice.content_html|raw }}</div>
+
+                                <div class="d-flex flex-wrap gap-3 text-muted small mt-3 pt-2 border-top">
+                                    {% if notice.date_start_fmt %}
+                                        <span><i class="ti ti-calendar-event me-1"></i><strong>{{ __('Start:', 'statusboard') }}</strong> {{ notice.date_start_fmt }}</span>
+                                    {% endif %}
+                                    {% if notice.date_end_fmt %}
+                                        <span><i class="ti ti-clock me-1"></i><strong>{{ __('ETA:', 'statusboard') }}</strong> {{ notice.date_end_fmt }}</span>
+                                    {% endif %}
+                                    {% if notice.linked_item %}
+                                        <span>
+                                            <i class="ti ti-link me-1"></i>
+                                            <a href="{{ notice.linked_item.url }}">#{{ notice.linked_item.id }} — {{ notice.linked_item.name }}</a>
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                {% if notice.categories is not empty %}
+                                    <div class="mt-2">
+                                        <span class="text-muted small me-1">{{ __('Affected categories:', 'statusboard') }}</span>
+                                        {% for cat in notice.categories %}
+                                            <span class="badge statusboard-badge-subtle me-1">
+                                                {{ cat.completename }}{% if cat.include_subcategories %} (+sub){% endif %}
+                                            </span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+
+                                {% if notice.updates is not empty %}
+                                    <div class="mt-3 pt-2 border-top">
+                                        <div class="fw-semibold small text-uppercase text-muted mb-2">
+                                            <i class="ti ti-timeline me-1"></i>
+                                            {{ __('Updates', 'statusboard') }}
+                                        </div>
+                                        <ul class="statusboard-timeline list-unstyled mb-0">
+                                            {% for upd in notice.updates %}
+                                                <li class="statusboard-timeline-item">
+                                                    <span class="badge bg-blue-lt me-1">{{ upd.status_label }}</span>
+                                                    <span class="text-muted small">{{ upd.date_fmt }}</span>
+                                                    <div class="mt-1">{{ upd.content_html|raw }}</div>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    {# Scheduled Maintenance + Recent Resolved History side-by-side #}
+    <div class="row g-4">
+        <div class="col-12 col-lg-6">
+            <h3 class="mb-3 d-flex align-items-center gap-2">
+                <i class="ti ti-calendar-time text-azure"></i>
+                {{ __('Scheduled Maintenance', 'statusboard') }}
+                <span class="badge bg-azure text-white">{{ board.counts.scheduled }}</span>
+            </h3>
+
+            {% if board.scheduled is empty %}
+                <div class="card shadow-sm">
+                    <div class="card-body text-muted py-3">
+                        {{ __('No scheduled maintenance at the moment.', 'statusboard') }}
+                    </div>
+                </div>
+            {% else %}
+                <div class="d-flex flex-column gap-3">
+                    {% for notice in board.scheduled %}
+                        <div class="card shadow-sm" id="notice-{{ notice.id }}">
+                            <div class="card-status-start bg-azure"></div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="badge bg-azure text-white">
+                                        <i class="ti ti-tool me-1"></i>
+                                        {{ notice.notice_type_label }}
+                                    </span>
+                                    {% if can_manage and notice.form_url %}
+                                        <a href="{{ notice.form_url }}" class="btn btn-sm btn-outline-secondary">
+                                            <i class="ti ti-edit"></i>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                                <h4 class="mb-2">{{ notice.name }}</h4>
+                                <div class="text-muted small mb-2">
+                                    {% if notice.date_start_fmt %}
+                                        <div><i class="ti ti-calendar-event me-1"></i><strong>{{ __('Start:', 'statusboard') }}</strong> {{ notice.date_start_fmt }}</div>
+                                    {% endif %}
+                                    {% if notice.date_end_fmt %}
+                                        <div><i class="ti ti-clock me-1"></i><strong>{{ __('Scheduled end:', 'statusboard') }}</strong> {{ notice.date_end_fmt }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="statusboard-content small">{{ notice.content_html|raw }}</div>
+                                {% if notice.categories is not empty %}
+                                    <div class="mt-2">
+                                        {% for cat in notice.categories %}
+                                            <span class="badge statusboard-badge-subtle me-1">{{ cat.name }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <h3 class="mb-3 d-flex align-items-center gap-2">
+                <i class="ti ti-circle-check text-green"></i>
+                {{ __('Recent History (last %d days)', 'statusboard')|format(resolved_days) }}
+                <span class="badge bg-green text-white">{{ board.counts.resolved }}</span>
+            </h3>
+
+            {% if board.resolved is empty %}
+                <div class="card shadow-sm">
+                    <div class="card-body text-muted py-3">
+                        {{ __('No incidents resolved in recent days.', 'statusboard') }}
+                    </div>
+                </div>
+            {% else %}
+                <div class="card shadow-sm">
+                    <div class="list-group list-group-flush">
+                        {% for notice in board.resolved %}
+                            <div class="list-group-item" id="notice-{{ notice.id }}">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div>
+                                        <span class="badge bg-green-lt me-2">{{ __('Resolved', 'statusboard') }}</span>
+                                        <span class="fw-medium">{{ notice.name }}</span>
+                                        {% for cat in notice.categories %}
+                                            <span class="badge statusboard-badge-subtle ms-1">{{ cat.name }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="text-muted small">
+                                        {% if notice.date_resolved_fmt %}
+                                            {{ __('Resolved at:', 'statusboard') }} {{ notice.date_resolved_fmt }}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,375 @@
+<div class="container-fluid px-4 py-3 statusboard-report-page">
+    {# Header #}
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h2 class="page-title mb-1 d-flex align-items-center">
+                <i class="ti ti-chart-bar me-2" style="color: var(--glpi-mainmenu-bg, #2f3f64);"></i>
+                {{ __('Reports — Statusboard & Downtime', 'statusboard') }}
+            </h2>
+            <div class="text-muted small">
+                {{ __('Analyzed period:', 'statusboard') }}
+                <strong>{{ report.period.date_from }}</strong> {{ __('to', 'statusboard') }} <strong>{{ report.period.date_to }}</strong>
+            </div>
+        </div>
+        <div class="btn-list statusboard-no-print">
+            <a href="{{ board_url }}" class="btn btn-outline-secondary">
+                <i class="ti ti-arrow-left me-1"></i>
+                {{ __('Statusboard', 'statusboard') }}
+            </a>
+            <a href="{{ export_categories_url }}" class="btn statusboard-btn-navy">
+                <i class="ti ti-file-spreadsheet me-1"></i>
+                {{ __('Export Categories CSV', 'statusboard') }}
+            </a>
+            <a href="{{ export_notices_url }}" class="btn statusboard-btn-navy">
+                <i class="ti ti-download me-1"></i>
+                {{ __('Export Notices CSV', 'statusboard') }}
+            </a>
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+                <i class="ti ti-printer me-1"></i>
+                {{ __('Print / PDF', 'statusboard') }}
+            </button>
+        </div>
+    </div>
+
+    {# Filters #}
+    <form method="get" action="{{ reports_url }}" class="card shadow-sm mb-4 statusboard-no-print">
+        <div class="card-body py-3">
+            <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="text-muted small align-self-center me-2">{{ __('Quick range:', 'statusboard') }}</span>
+                <a href="{{ reports_url }}?preset=7d" class="btn btn-sm btn-outline-secondary">{{ __('Last 7 days', 'statusboard') }}</a>
+                <a href="{{ reports_url }}?preset=30d" class="btn btn-sm btn-outline-secondary">{{ __('Last 30 days', 'statusboard') }}</a>
+                <a href="{{ reports_url }}?preset=90d" class="btn btn-sm btn-outline-secondary">{{ __('Last 90 days', 'statusboard') }}</a>
+                <a href="{{ reports_url }}?preset=year" class="btn btn-sm btn-outline-secondary">{{ __('This year', 'statusboard') }}</a>
+            </div>
+            <div class="row g-2 align-items-end">
+                <div class="col-sm-6 col-md-2">
+                    <label class="form-label small mb-1">{{ __('From', 'statusboard') }}</label>
+                    <input type="date" name="date_from" class="form-control" value="{{ filters.date_from }}">
+                </div>
+                <div class="col-sm-6 col-md-2">
+                    <label class="form-label small mb-1">{{ __('To', 'statusboard') }}</label>
+                    <input type="date" name="date_to" class="form-control" value="{{ filters.date_to }}">
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label small mb-1">{{ __('ITIL Category', 'statusboard') }}</label>
+                    <select name="category_id" class="form-select">
+                        <option value="0">{{ __('All categories', 'statusboard') }}</option>
+                        {% for catId, catName in report.categories_options %}
+                            <option value="{{ catId }}" {% if filters.category_id == catId %}selected{% endif %}>{{ catName }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-sm-6 col-md-2">
+                    <label class="form-label small mb-1">{{ __('Type', 'statusboard') }}</label>
+                    <select name="notice_type" class="form-select">
+                        <option value="">{{ __('All', 'statusboard') }}</option>
+                        {% for k, label in type_labels %}
+                            <option value="{{ k }}" {% if filters.notice_type == k %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-sm-6 col-md-1">
+                    <label class="form-label small mb-1">{{ __('Status', 'statusboard') }}</label>
+                    <select name="status" class="form-select">
+                        <option value="">{{ __('All', 'statusboard') }}</option>
+                        {% for k, label in status_labels %}
+                            <option value="{{ k }}" {% if filters.status == k %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-sm-6 col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="ti ti-filter me-1"></i>
+                        {{ __('Apply', 'statusboard') }}
+                    </button>
+                    <a href="{{ reports_url }}" class="btn btn-outline-secondary" title="{{ __('Clear filters', 'statusboard') }}">
+                        <i class="ti ti-x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {# Summary KPI Cards #}
+    {% set s = report.summary %}
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-2">
+            <div class="card shadow-sm h-100 statusboard-kpi-card">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">{{ __('Notices in Period', 'statusboard') }}</div>
+                    <div class="h1 mb-1 mt-1">{{ s.total_notices }}</div>
+                    <div class="small text-muted">
+                        {{ s.active_count }} {{ __('active', 'statusboard') }} · {{ s.resolved_count }} {{ __('resolved', 'statusboard') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-2">
+            <div class="card shadow-sm h-100 statusboard-kpi-card statusboard-kpi-red">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">{{ __('Total Downtime', 'statusboard') }}</div>
+                    <div class="h1 mb-1 mt-1 text-red">{{ s.total_downtime_fmt }}</div>
+                    <div class="small text-muted">
+                        {{ __('Maintenances:', 'statusboard') }} {{ s.total_maintenance_fmt }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-2">
+            <div class="card shadow-sm h-100 statusboard-kpi-card statusboard-kpi-azure">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">{{ __('MTTR (Avg. Recovery)', 'statusboard') }}</div>
+                    <div class="h1 mb-1 mt-1">{{ s.mttr_fmt }}</div>
+                    <div class="small text-muted">{{ __('Mean time to resolve', 'statusboard') }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-2">
+            <div class="card shadow-sm h-100 statusboard-kpi-card statusboard-kpi-navy">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">{{ __('Unique Viewers', 'statusboard') }}</div>
+                    <div class="h1 mb-1 mt-1">{{ s.unique_viewers }}</div>
+                    <div class="small text-muted">
+                        {{ s.total_views }} {{ __('total views', 'statusboard') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-2">
+            <div class="card shadow-sm h-100 statusboard-kpi-card statusboard-kpi-orange">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">{{ __('Tickets Opened', 'statusboard') }}</div>
+                    <div class="h1 mb-1 mt-1">{{ s.tickets_opened }}</div>
+                    <div class="small text-muted">{{ __('While alert was active', 'statusboard') }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-2">
+            <div class="card shadow-sm h-100 statusboard-kpi-card statusboard-kpi-green">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">{{ __('Est. Deflection', 'statusboard') }}</div>
+                    <div class="h1 mb-1 mt-1 text-green">
+                        {% if s.deflection_rate is not null %}
+                            {{ s.deflection_rate }}%
+                        {% else %}
+                            —
+                        {% endif %}
+                    </div>
+                    <div class="small text-muted">
+                        ~{{ s.avoided_estimated }} {{ __('avoided', 'statusboard') }} · {{ s.total_subscribers }} {{ __('subscribers', 'statusboard') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Visual Breakdown by Type & Severity #}
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">
+                        <i class="ti ti-chart-pie me-2"></i>
+                        {{ __('Distribution by Notice Type', 'statusboard') }}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% for item in report.by_type %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-medium">{{ item.label }}</span>
+                                <span class="text-muted"><strong>{{ item.count }}</strong> ({{ item.pct }}%)</span>
+                            </div>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar bg-{{ item.color }}" style="width: {{ item.pct }}%"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">
+                        <i class="ti ti-flame me-2"></i>
+                        {{ __('Distribution by Severity', 'statusboard') }}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% for item in report.by_severity %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-medium">{{ item.label }}</span>
+                                <span class="text-muted"><strong>{{ item.count }}</strong> ({{ item.pct }}%)</span>
+                            </div>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar bg-{{ item.color }}" style="width: {{ item.pct }}%"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Category Downtime & Uptime Ranking #}
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0">
+                <i class="ti ti-category me-2"></i>
+                {{ __('Downtime & Impact by ITIL Category', 'statusboard') }}
+            </h3>
+            <span class="badge statusboard-badge-subtle">{{ report.by_category|length }} {{ __('categories', 'statusboard') }}</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ __('ITIL Category', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Notices', 'statusboard') }}</th>
+                        <th>{{ __('Downtime', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Estimated Uptime', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('MTTR', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Saw Alert', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Tickets Opened', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Deflection', 'statusboard') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if report.by_category is empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                {{ __('No categories affected in the selected period.', 'statusboard') }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        {% for cat in report.by_category %}
+                            <tr>
+                                <td class="fw-medium">
+                                    {{ cat.category_name }}
+                                    <div class="small text-muted">
+                                        {% if cat.outage_count > 0 %}{{ cat.outage_count }} {{ __('outages', 'statusboard') }}{% endif %}
+                                        {% if cat.degradation_count > 0 %} · {{ cat.degradation_count }} {{ __('degrad.', 'statusboard') }}{% endif %}
+                                        {% if cat.maintenance_count > 0 %} · {{ cat.maintenance_count }} {{ __('maint.', 'statusboard') }} ({{ cat.maintenance_fmt }}){% endif %}
+                                    </div>
+                                </td>
+                                <td class="text-center"><span class="badge statusboard-badge-subtle">{{ cat.notices_count }}</span></td>
+                                <td style="min-width: 170px;">
+                                    <div class="fw-semibold text-red">{{ cat.downtime_fmt }}</div>
+                                    {% if cat.downtime_bar_pct > 0 %}
+                                        <div class="progress progress-xs mt-1">
+                                            <div class="progress-bar bg-red" style="width: {{ cat.downtime_bar_pct }}%"></div>
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    {% set uptimeBadge = cat.uptime_pct >= 99.5 ? 'bg-green-lt text-green' : (cat.uptime_pct >= 97 ? 'statusboard-badge-warn' : 'bg-red-lt text-red') %}
+                                    <span class="badge {{ uptimeBadge }}">{{ cat.uptime_pct|number_format(2, '.', ',') }}%</span>
+                                </td>
+                                <td class="text-center">{{ cat.mttr_fmt }}</td>
+                                <td class="text-center">
+                                    <strong>{{ cat.unique_users }}</strong>
+                                    <div class="small text-muted">{{ cat.views_count }} {{ __('views', 'statusboard') }}</div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge {{ cat.tickets_opened > 0 ? 'bg-orange-lt text-orange' : 'statusboard-badge-subtle' }}">
+                                        {{ cat.tickets_opened }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    {% if cat.deflection_rate is not null %}
+                                        <span class="badge bg-green-lt text-green">{{ cat.deflection_rate|number_format(1, '.', ',') }}%</span>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {# Detailed Notices Table #}
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0">
+                <i class="ti ti-list-details me-2"></i>
+                {{ __('Detailed Notices in Period', 'statusboard') }}
+            </h3>
+            <span class="badge statusboard-badge-subtle">{{ report.notices|length }} {{ __('records', 'statusboard') }}</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ __('Notice / Categories', 'statusboard') }}</th>
+                        <th>{{ __('Type / Sev.', 'statusboard') }}</th>
+                        <th>{{ __('Status', 'statusboard') }}</th>
+                        <th>{{ __('Start / Resolved', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Duration', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('People / Views', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Tickets', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Deflection', 'statusboard') }}</th>
+                        <th class="text-center">{{ __('Subscribers', 'statusboard') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if report.notices is empty %}
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-4">
+                                {{ __('No notices found for the selected filters.', 'statusboard') }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        {% for n in report.notices %}
+                            <tr>
+                                <td class="text-muted">#{{ n.id }}</td>
+                                <td>
+                                    <a href="{{ n.form_url }}" class="fw-semibold text-reset">{{ n.name }}</a>
+                                    {% if n.categories_text %}
+                                        <div class="small text-muted mt-1">{{ n.categories_text }}</div>
+                                    {% endif %}
+                                </td>
+                                <td class="text-nowrap">
+                                    <span class="badge bg-{{ n.severity_color }} text-white">{{ n.notice_type_label }}</span>
+                                    <div class="small text-muted mt-1">{{ n.severity_label }}</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <span class="badge statusboard-badge-subtle">{{ n.status_label }}</span>
+                                </td>
+                                <td class="small text-nowrap">
+                                    <div><strong>{{ __('Start:', 'statusboard') }}</strong> {{ n.date_start_fmt }}</div>
+                                    <div><strong>{{ __('End:', 'statusboard') }}</strong> {{ n.status == 'resolved' ? n.date_resolved_fmt : n.date_end_fmt }}</div>
+                                </td>
+                                <td class="text-center fw-medium text-nowrap">{{ n.duration_fmt }}</td>
+                                <td class="text-center">
+                                    <strong>{{ n.unique_users }}</strong>
+                                    <div class="small text-muted">{{ n.views_count }} {{ __('views', 'statusboard') }}</div>
+                                </td>
+                                <td class="text-center fw-semibold">{{ n.tickets_opened }}</td>
+                                <td class="text-center">
+                                    {% if n.deflection_rate is not null %}
+                                        <span class="badge bg-green-lt text-green">{{ n.deflection_rate|number_format(1, '.', ',') }}%</span>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">{{ n.subscribers_count }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

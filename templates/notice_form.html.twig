@@ -1,0 +1,184 @@
+{% extends "generic_show_form.html.twig" %}
+{% import "components/form/fields_macros.html.twig" as fm %}
+
+{% block more_fields %}
+    {% if item.getID() > 0 %}
+        <div class="col-12 mb-3">
+            <div class="row g-2">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body py-2">
+                            <div class="text-muted small">{{ __('Alert views on creation', 'statusboard') }}</div>
+                            <div class="h3 mb-0">{{ fields.views_count|default(0) }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body py-2">
+                            <div class="text-muted small">{{ __('Tickets opened during alert', 'statusboard') }}</div>
+                            <div class="h3 mb-0">{{ fields.tickets_opened_count|default(0) }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body py-2">
+                            <div class="text-muted small">{{ __('Estimated deflection rate', 'statusboard') }}</div>
+                            <div class="h3 mb-0">
+                                {% if deflection_rate is not null %}
+                                    {{ deflection_rate }}%
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card card-sm">
+                        <div class="card-body py-2">
+                            <div class="text-muted small">{{ __('Categories / Subscribers', 'statusboard') }}</div>
+                            <div class="h3 mb-0">{{ categories_count }} / {{ subscribers_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {{ fm.dropdownArrayField(
+        'notice_type',
+        fields.notice_type,
+        type_labels,
+        __('Notice type', 'statusboard')
+    ) }}
+
+    {{ fm.dropdownArrayField(
+        'severity',
+        fields.severity,
+        severity_labels,
+        __('Severity', 'statusboard')
+    ) }}
+
+    {{ fm.dropdownArrayField(
+        'status',
+        fields.status,
+        status_labels,
+        __('Status', 'statusboard')
+    ) }}
+
+    {{ fm.dropdownArrayField(
+        'ticket_behavior',
+        fields.ticket_behavior,
+        behavior_labels,
+        __('Ticket creation behavior', 'statusboard')
+    ) }}
+
+    {{ fm.datetimeField(
+        'date_start',
+        fields.date_start|default(''),
+        __('Start date/time', 'statusboard')
+    ) }}
+
+    {{ fm.datetimeField(
+        'date_end',
+        fields.date_end|default(''),
+        __('Estimated recovery / end (ETA)', 'statusboard')
+    ) }}
+
+    {{ fm.numberField(
+        'pre_notice_minutes',
+        fields.pre_notice_minutes|default(0),
+        __('Pre-notice before start (minutes)', 'statusboard'),
+        {
+            min: 0,
+            max: 10080,
+            helper: __('For scheduled maintenances, displays an advance warning on the category X minutes before start time.', 'statusboard')
+        }
+    ) }}
+
+    {{ fm.checkboxField(
+        'auto_resolve_on_end',
+        fields.auto_resolve_on_end|default(0),
+        __('Auto-resolve when end date is reached (via Cron)', 'statusboard')
+    ) }}
+
+    <div class="hr-text">{{ __('Affected Categories (alert trigger on ticket creation)', 'statusboard') }}</div>
+
+    <input type="hidden" name="sync_notice_categories" value="1">
+
+    {{ fm.dropdownArrayField(
+        'notice_categories',
+        '',
+        available_categories,
+        __('Affected ITIL Categories', 'statusboard'),
+        {
+            multiple: true,
+            values: selected_category_ids,
+            full_width: true,
+            helper: __('When any of these categories is selected during ticket creation or in a native form, the alert pop-up is displayed automatically.', 'statusboard')
+        }
+    ) }}
+
+    {{ fm.checkboxField(
+        'include_subcategories',
+        default_include_subcategories ? 1 : 0,
+        __('Propagate alert to child subcategories', 'statusboard')
+    ) }}
+
+    {{ fm.textareaField(
+        'content',
+        fields.content|default(''),
+        __('Detailed description / user guidance', 'statusboard'),
+        {
+            enable_richtext: true,
+            full_width: true
+        }
+    ) }}
+
+    <div class="hr-text">{{ __('Link to Incident / Problem / Change (optional)', 'statusboard') }}</div>
+
+    {{ fm.dropdownArrayField(
+        'itemtype_linked',
+        fields.itemtype_linked|default(''),
+        linked_itemtypes,
+        __('Parent item type', 'statusboard')
+    ) }}
+
+    {{ fm.numberField(
+        'items_id_linked',
+        fields.items_id_linked|default(0),
+        __('Parent item ID (Ticket / Problem / Change)', 'statusboard'),
+        {
+            min: 0,
+            helper: __('Optional: enter the related Ticket/Problem/Change ID to show a reference link or auto-link newly created tickets.', 'statusboard')
+        }
+    ) }}
+
+    {{ fm.checkboxField(
+        'auto_link_ticket',
+        fields.auto_link_ticket|default(0),
+        __('Automatically link new tickets to parent Ticket', 'statusboard')
+    ) }}
+
+    <div class="hr-text">{{ __('Visibility & Notifications', 'statusboard') }}</div>
+
+    {{ fm.checkboxField(
+        'show_on_central',
+        fields.show_on_central|default(1),
+        __('Show on Home dashboard card (Central / Self-Service)', 'statusboard')
+    ) }}
+
+    {{ fm.checkboxField(
+        'is_public',
+        fields.is_public|default(0),
+        __('Show on Public Status Board (when enabled)', 'statusboard')
+    ) }}
+
+    {{ fm.checkboxField(
+        'allow_subscriptions',
+        fields.allow_subscriptions|default(1),
+        __('Allow "Notify me when resolved" subscriptions', 'statusboard')
+    ) }}
+{% endblock %}
